@@ -1,0 +1,21 @@
+# Prépa impression
+
+Plugiciel SolidCraft.
+
+Sélection manuelle → report liste → rotations → Exécuter.
+
+Version actuelle : 0.9.4
+
+## Installation
+
+Le fichier à installer est `prepa-impression-0.9.4.zip`. Dans SolidCraft, ouvre le gestionnaire de plugiciels et installe ce fichier.
+
+Le zip contient uniquement `plugin.json` et `prepa-impression.wasm`. Son contenu est celui du plugiciel qui fonctionne déjà : il n'a pas été modifié pour cette publication.
+
+## Source
+
+Le dossier `source` contient le code de cette version.
+
+## Licence
+
+MIT. Voir `LICENSE`.

@@ -1,0 +1,32 @@
+{
+    "schema":  1,
+    "id":  "prepa-impression",
+    "name":  "Prépa impression",
+    "kind":  "plugin",
+    "version":  "0.9.4",
+    "licence":  "MIT",
+    "min_app_version":  "0.72.0",
+    "summary":  "Sélection manuelle, report de liste, rotations, puis exécution pour préparer l\u0027impression.",
+    "description":  "README.md",
+    "category":  "tools",
+    "tags":  [
+                 "impression",
+                 "3d-printing",
+                 "orientation"
+             ],
+    "permissions":  [
+                        "commands:document",
+                        "commands:inspect",
+                        "commands:model",
+                        "commands:parameters",
+                        "commands:plugin",
+                        "commands:solid",
+                        "commands:timeline"
+                    ],
+    "files":  [
+                  {
+                      "path":  "prepa-impression-0.9.4.zip",
+                      "role":  "package"
+                  }
+              ]
+}

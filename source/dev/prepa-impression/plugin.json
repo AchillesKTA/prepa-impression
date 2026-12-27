@@ -1,0 +1,214 @@
+{
+  "id": "prepa-impression",
+  "name": "Prépa impression",
+  "version": "0.9.4",
+  "description": "Sélection manuelle → report liste → rotations → Exécuter.",
+  "capabilities": [
+    "commands@0.1",
+    "dialog@0.1"
+  ],
+  "runtime": {
+    "module": "prepa-impression.wasm",
+    "commands": [
+      "document.inspect",
+      "document.metadata",
+      "document.metadata.set",
+      "document.metadata.remove",
+      "model.faces",
+      "inspect.measure",
+      "solid.align",
+      "solid.move",
+      "parameters.add",
+      "parameters.change",
+      "parameters.list",
+      "timeline.group",
+      "timeline.delete",
+      "plugin.preview"
+    ],
+    "entries": [
+      {
+        "name": "preparer",
+        "effect": "edit",
+        "dialog_hook": true,
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Prépa impression"
+          },
+          {
+            "kind": "menu",
+            "name": "Prépa impression"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "title": "Prépa impression",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "description": "1) Choisis les corps à imprimer (rien n'est pris automatiquement). 2) Plateau / Mise à jour. 3) La même liste apparaît dans « Corps à bouger » : garde un seul corps pour le tourner. 4) Rotations / X/Y → Mise à jour. 5) Exécuter à la fin.",
+          "required": [],
+          "properties": {
+            "corps": {
+              "type": "array",
+              "title": "Corps",
+              "description": "Choisis toi-même les pièces à préparer. Aucun corps n'est ajouté automatiquement.",
+              "minItems": 0,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              },
+              "x-solidcraft-section": "1. Corps à imprimer"
+            },
+            "mise_a_jour": {
+              "type": "boolean",
+              "title": "Mise à jour",
+              "default": true,
+              "description": "Rafraîchit l'aperçu (Z=0, écart, rotations / X/Y). Exécuter seulement à la fin.",
+              "x-solidcraft-section": "2. Plateau"
+            },
+            "a_plat": {
+              "type": "boolean",
+              "title": "Mettre à plat (face → XY)",
+              "default": true,
+              "description": "Si une face plane horizontale existe ; sinon seule la descente à Z=0 est faite."
+            },
+            "axe": {
+              "type": "string",
+              "title": "Écartement selon",
+              "default": "X",
+              "oneOf": [
+                {
+                  "const": "X",
+                  "title": "Axe X"
+                },
+                {
+                  "const": "Y",
+                  "title": "Axe Y"
+                },
+                {
+                  "const": "aucun",
+                  "title": "Aucun (libre seulement)"
+                }
+              ]
+            },
+            "ecart": {
+              "type": "number",
+              "title": "Écartement bord à bord (mm)",
+              "default": 8,
+              "minimum": 0,
+              "maximum": 200,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "axe",
+                "in": [
+                  "X",
+                  "Y"
+                ]
+              }
+            },
+            "recreer": {
+              "type": "boolean",
+              "title": "Recréer",
+              "default": false,
+              "description": "Efface la prépa et recommence."
+            },
+            "corps_actif": {
+              "type": "array",
+              "title": "Corps à bouger",
+              "description": "Même liste que « Corps » (reportée automatiquement). Ouvre la flèche pour voir les noms. Garde UN seul corps pour appliquer rotations / X/Y.",
+              "minItems": 0,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              },
+              "x-solidcraft-section": "3. Corps à bouger"
+            },
+            "c_rx": {
+              "type": "number",
+              "title": "Rotation X (°)",
+              "default": 0,
+              "minimum": -360,
+              "maximum": 360,
+              "unit": "deg"
+            },
+            "c_ry": {
+              "type": "number",
+              "title": "Rotation Y (°)",
+              "default": 0,
+              "minimum": -360,
+              "maximum": 360,
+              "unit": "deg"
+            },
+            "c_rz": {
+              "type": "number",
+              "title": "Rotation Z (°)",
+              "default": 0,
+              "minimum": -360,
+              "maximum": 360,
+              "unit": "deg"
+            },
+            "c_x": {
+              "type": "number",
+              "title": "X (mm)",
+              "default": 0,
+              "minimum": -2000,
+              "maximum": 2000,
+              "unit": "mm",
+              "description": "Retouche libre sur X après les rotations."
+            },
+            "c_y": {
+              "type": "number",
+              "title": "Y (mm)",
+              "default": 0,
+              "minimum": -2000,
+              "maximum": 2000,
+              "unit": "mm",
+              "description": "Retouche libre sur Y après les rotations."
+            }
+          }
+        }
+      },
+      {
+        "name": "restaurer",
+        "effect": "edit",
+        "dialog_hook": false,
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Restaurer après impression"
+          },
+          {
+            "kind": "menu",
+            "name": "Restaurer après impression"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "title": "Restaurer après impression",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-preview": false,
+          "description": "Supprime la prépa : les pièces retrouvent leur pose d'avant.",
+          "required": [],
+          "properties": {
+            "confirmer": {
+              "type": "boolean",
+              "title": "Confirmer la restauration",
+              "default": true
+            }
+          }
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 2000000000,
+      "memory_mib": 64,
+      "deadline_ms": 30000
+    }
+  }
+}
