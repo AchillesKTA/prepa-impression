@@ -1,8 +1,10 @@
 # Prépa impression
 
-Plugiciel SolidCraft.
+![Prépa impression](couverture.png)
 
-Sélection manuelle → report liste → rotations → Exécuter.
+Sélection manuelle, report de liste, rotations, puis exécution. Les pièces sont posées pour l'impression. La commande Restaurer remet ensuite la disposition d'origine.
+
+L'image montre deux blocs simples, posés à plat et écartés.
 
 Version actuelle : 0.9.4
 
